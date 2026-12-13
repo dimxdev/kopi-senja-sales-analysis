@@ -2,6 +2,16 @@
 
 Analisis data penjualan UMKM coffee shop selama satu tahun penuh, mengungkap pola musiman, jam operasional ramai, performa produk, dan perilaku pelanggan — lengkap dengan rekomendasi bisnis yang dapat ditindaklanjuti.
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/kopi-senja-sales-analysis-1.webp" width="100%" alt="Kopi Senja Sales Analysis" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/kopi-senja-sales-analysis-2.webp" width="49%" alt="Kopi Senja Sales Analysis" />
+  <img src="docs/screenshots/kopi-senja-sales-analysis-3.webp" width="49%" alt="Kopi Senja Sales Analysis" />
+</p>
+
 ## Tentang Project
 
 "Kopi Senja" adalah studi kasus coffee shop (data simulasi) dengan 28.468 baris transaksi dari 15.738 nota penjualan, mencakup periode Juli 2025 hingga Juni 2026. Project ini dibuat untuk melatih kerangka berpikir Data Analyst dalam membaca data bisnis dari berbagai sudut pandang: waktu, produk, dan perilaku pelanggan.
