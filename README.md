@@ -1,8 +1,12 @@
+**English** | [Bahasa Indonesia](README.id.md)
+
 # Kopi Senja Sales Analysis
 
-Analisis data penjualan UMKM coffee shop selama satu tahun penuh, mengungkap pola musiman, jam operasional ramai, performa produk, dan perilaku pelanggan — lengkap dengan rekomendasi bisnis yang dapat ditindaklanjuti.
+An analysis of one full year of sales data from a small coffee shop (an SME, or UMKM in Indonesian), "Kopi Senja". The work is done in a Jupyter Notebook with Python and Pandas and looks at seasonal patterns, busy hours, product performance, and customer behavior, then ends with business recommendations.
 
-## Tampilan
+The data is simulated. It was made to resemble the transaction pattern of a small food and beverage business in Indonesia, and it covers 28,468 transaction rows from 15,738 receipts between July 2025 and June 2026. The project is a practice exercise in how a Data Analyst reads business data from several angles: time, product, and customer.
+
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/kopi-senja-sales-analysis-1.webp" width="100%" alt="Kopi Senja Sales Analysis" />
@@ -12,56 +16,62 @@ Analisis data penjualan UMKM coffee shop selama satu tahun penuh, mengungkap pol
   <img src="docs/screenshots/kopi-senja-sales-analysis-3.webp" width="49%" alt="Kopi Senja Sales Analysis" />
 </p>
 
-## Tentang Project
+## Dataset
 
-"Kopi Senja" adalah studi kasus coffee shop (data simulasi) dengan 28.468 baris transaksi dari 15.738 nota penjualan, mencakup periode Juli 2025 hingga Juni 2026. Project ini dibuat untuk melatih kerangka berpikir Data Analyst dalam membaca data bisnis dari berbagai sudut pandang: waktu, produk, dan perilaku pelanggan.
+`kopi_senja_transaksi.csv` has one row per item on a receipt, with these columns: `transaksi_id`, `tanggal` (date), `waktu` (time), `hari` (day name), `menu`, `kategori` (category), `qty`, `harga_satuan` (unit price), `subtotal`, `metode_bayar` (payment method), and `promo`.
 
-Analisis dilakukan secara berlapis, mengikuti alur:
-1. **Overview** — gambaran umum performa bisnis
-2. **Waktu** — pola musiman (bulan), mingguan (hari), dan harian (jam)
-3. **Produk** — performa menu dan kategori
-4. **Perilaku Pelanggan** — metode pembayaran dan pola belanja
-5. **Insight Gabungan** — rekomendasi bisnis menyeluruh
+- 12 menu items in three categories: Kopi (coffee), Non-Kopi, and Makanan (food).
+- Payment methods: QRIS, Tunai (cash), and Debit.
+- Dates from 1 July 2025 to 30 June 2026.
 
-## Temuan Utama
+## Analysis flow
 
-**Omset tahunan mencapai Rp 550,9 juta** dari 15.738 transaksi, dengan rata-rata Rp 35.002 per kunjungan dan 1,81 item per nota.
+The notebook `analisis_kopi_senja.ipynb` works in layers:
 
-**Pola musiman jelas dan dapat diprediksi** — omset memuncak di Desember (libur akhir tahun) serta Mei-Juni (Lebaran dan libur sekolah), sementara Januari-Februari menjadi titik terendah, sekitar 45% lebih rendah dibanding bulan puncak.
+1. Overview: total revenue, number of receipts, and average spend per visit.
+2. Time patterns: revenue per month, per day of the week, and per hour.
+3. Products: best sellers by quantity and by revenue, and performance per category.
+4. Customer behavior: payment methods and the number of items per receipt.
+5. Combined insights and an executive summary with business recommendations.
 
-**Weekend mendominasi performa harian** — Sabtu dan Minggu menyumbang omset ~50% lebih tinggi dibanding hari kerja, sementara Senin-Jumat relatif merata tanpa hari yang menonjol sepi.
+## Key findings
 
-**Pola jam berbentuk bimodal** — dua puncak keramaian terjadi di pagi (07.00-10.00) dan sore (15.00-18.00), dengan jam 11.00-14.00 sebagai periode paling sepi.
+- Annual revenue is Rp 550.9 million from 15,738 receipts, an average of Rp 35,002 per visit and 1.81 items per receipt.
+- Revenue peaks in December and in May to June, and is lowest in January and February, roughly 45% below the peak months.
+- Saturday and Sunday bring about 50% more revenue than a weekday, while Monday to Friday are fairly even.
+- Hourly sales are bimodal: busy at 07.00 to 10.00 and 15.00 to 18.00, quietest at 11.00 to 14.00.
+- Es Kopi Susu is the best seller by both quantity (5,093 cups) and revenue (Rp 91 million). The Kopi category makes up about 44% of revenue.
+- Nasi Goreng is ordered rarely but ranks high in revenue because of its price, a "low frequency, high value" item.
+- QRIS is the most used payment method, at about 55% of receipts and of revenue.
+- 45% of receipts contain only one item, which points to an opportunity for bundling and upselling.
 
-**Es Kopi Susu adalah produk andalan**, unggul baik dari jumlah terjual (5.093 cup) maupun kontribusi omset (Rp 91 juta). Kategori Kopi secara keseluruhan menyumbang 44% dari total omset. Menariknya, Nasi Goreng meski jarang dipesan tetap masuk peringkat atas kontribusi omset karena harga jualnya tinggi — contoh produk "low frequency, high value".
-
-**QRIS mendominasi metode pembayaran** (55% dari total transaksi dan omset), mengindikasikan kesiapan UMKM ini menghadapi tren cashless di Indonesia.
-
-**Terdapat peluang upselling signifikan** — 45% transaksi hanya berisi satu item, membuka peluang strategi bundling untuk meningkatkan rata-rata item per nota.
-
-## Tools & Library
+## Tech stack
 
 - Python
-- Pandas — manipulasi, agregasi, dan analisis data time-series
-- Matplotlib & Seaborn — visualisasi data
+- Pandas for data manipulation and time-series aggregation
+- Matplotlib and Seaborn for charts
+- Jupyter Notebook
 
-## Struktur Project
+## Project structure
 
 ```
 kopi-senja-sales-analysis/
-├── kopi_senja_transaksi.csv     # dataset transaksi
-├── analisis_penjualan.ipynb     # notebook analisis lengkap
-└── README.md
+├── kopi_senja_transaksi.csv    # simulated transaction dataset
+├── analisis_kopi_senja.ipynb   # full analysis notebook
+└── docs/screenshots/           # images used in this README
 ```
 
-## Cara Menjalankan
+## Getting started
 
-1. Clone repository ini
-2. Install dependencies: `pip install pandas matplotlib seaborn jupyter`
-3. Buka `analisis_penjualan.ipynb` di Jupyter Notebook atau VS Code
-4. Jalankan sel secara berurutan dari atas ke bawah
+```bash
+git clone https://github.com/dimxdev/kopi-senja-sales-analysis.git
+cd kopi-senja-sales-analysis
+pip install pandas matplotlib seaborn jupyter
+jupyter notebook analisis_kopi_senja.ipynb
+```
 
-## Catatan
+You can also open the notebook in VS Code. Run the cells in order from top to bottom. The notebook reads the CSV from the same folder, so start it from the repository root.
 
-Dataset bersifat simulasi (synthetic data) yang dirancang menyerupai pola transaksi UMKM F&B di Indonesia secara realistis, dibuat untuk tujuan pembelajaran sebagai bagian dari proses transisi dari latar belakang Software Engineering menuju Data Analyst.
-# kopi-senja-sales-analysis
+## Context
+
+Personal learning project, made as part of a transition from a Software Engineering background toward Data Analyst work. The notebook commentary is written in Indonesian.
